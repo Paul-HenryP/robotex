@@ -22,16 +22,26 @@ Or add it to your package.json build script to run automatically during deployme
 "build": "robotex && your-build-command"
 }
 
+## CLI Commands
+
+- `npx robotex` - Generates the robots.txt file.
+- `npx robotex init` - Generates a starter `robotex.json` config file for custom rules.
+- `npx robotex --dry-run` - Previews your robots.txt in the terminal without saving it.
+
+_Note: Robotex will also automatically search your public folders for a `sitemap.xml` and include it if found!_
+
 ### Configuration (Optional)
 
 If you want to add custom rules, create a robotex.json file in the root of your project:
 
+```
 {
 "sitemap": "https://mysite.com/sitemap.xml",
 "allowBots": ["Googlebot"],
 "blockBots": ["MyCustomScraper"],
 "output": "public/robots.txt"
 }
+```
 
 ## 2. Server Usage (For Frameworks like Next.js or Node)
 
