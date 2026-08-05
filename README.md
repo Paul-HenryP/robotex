@@ -1,5 +1,8 @@
 # Robotex
 
+[![npm version](https://img.shields.io/npm/v/robotex.svg)](https://www.npmjs.com/package/robotex)
+[![npm downloads](https://img.shields.io/npm/dt/robotex.svg)](https://www.npmjs.com/package/robotex)
+
 An automated, open-source bot protection tool for web developers.
 
 Robotex automatically pulls from community-maintained blocklists (like ai-robots-txt/ai.robots.txt) and allows you to merge them with your custom rules. It serves two purposes:
