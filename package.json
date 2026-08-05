@@ -1,0 +1,16 @@
+{
+  "name": "robotex",
+  "version": "1.0.0",
+  "description": "An automated robots.txt generator and middleware blocker",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "robotex": "./cli.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["robots.txt", "security", "ai-bots", "block", "middleware"],
+  "author": "",
+  "license": "MIT"
+}
