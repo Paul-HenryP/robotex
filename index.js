@@ -2,7 +2,7 @@ const COMMUNITY_LIST_URL = 'https://raw.githubusercontent.com/ai-robots-txt/ai.r
 
 let cachedBots = null;
 let lastFetchTime = 0;
-const CACHE_DURATION = 24 * 60 * 60 * 1000;
+const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 
 async function getBadBots() {
     const now = Date.now();

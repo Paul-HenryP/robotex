@@ -1,5 +1,0 @@
-{
-  "sitemap": "https://mysite.com/sitemap.xml",
-  "allowBots": ["Googlebot", "Bingbot"],
-  "blockBots": ["MyAnnoyingScraperBot", "SomeLocalBot"]
-}

@@ -2,3 +2,5 @@ node_modules/
 robots.txt
 public/
 static/
+test.js
+robotex.json
