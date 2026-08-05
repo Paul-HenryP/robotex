@@ -1,6 +1,6 @@
 {
   "name": "robotex",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "An automated robots.txt generator and middleware blocker",
   "main": "index.js",
   "type": "module",
