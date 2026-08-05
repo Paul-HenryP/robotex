@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ROBOTEX // MANUAL</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #00ff00;
+            font-family: "Courier New", Courier, monospace;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h2 { background: #00ff00; color: #000; display: inline-block; padding: 2px 5px; }
+        pre { background: #111; padding: 10px; border-left: 3px solid #ff00ff; overflow-x: auto;}
+        a { color: #ff00ff; text-decoration: none; }
+        a:hover { background: #ff00ff; color: #000; }
+    </style>
+</head>
+<body>
+    <h1>NAME</h1>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;<strong>robotex</strong> - automated bot protection and robots.txt generator</p>
+
+    <h2>SYNOPSIS</h2>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;<code>npx robotex [COMMAND] [OPTIONS]</code></p>
+
+    <h2>COMMANDS</h2>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;<strong>(no command)</strong> : Generates the robots.txt file based on blocklists.</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;<strong>init</strong>       : Generates a starter <code>robotex.json</code> config file.</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;<strong>--dry-run</strong>  : Previews your robots.txt in the terminal without saving.</p>
+
+    <h2>MIDDLEWARE USAGE (Next.js / Node)</h2>
+    <p>To actively block bots that ignore robots.txt files, use the exported function:</p>
+<pre>
+import { isBot } from 'robotex';
+import { NextResponse } from 'next/server';
+
+export async function middleware(request) {
+    const userAgent = request.headers.get('user-agent');
+    if (await isBot(userAgent)) {
+        return new NextResponse('Access Denied', { status: 403 });
+    }
+    return NextResponse.next();
+}
+</pre>
+
+    <br>
+    <p>[ <a href="index.html">RETURN TO MAIN MAINFRAME</a> ]</p>
+</body>
+</html>
