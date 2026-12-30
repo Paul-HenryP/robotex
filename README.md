@@ -46,6 +46,16 @@ If you want to add custom rules, create a robotex.json file in the root of your 
 }
 ```
 
+For multiple sitemaps, replace the single `sitemap` URL with an array:
+
+```json
+{
+  "sitemap": ["https://mysite.com/pages.xml", "https://mysite.com/posts.xml"]
+}
+```
+
+Robotex writes one `Sitemap:` line per URL in the order given. An empty array uses the same local discovery as omitting `sitemap`.
+
 ## 2. Server Usage (For Frameworks like Next.js or Node)
 
 Malicious bots often ignore robots.txt files. To actively block them, use the exported isBot function in your server's middleware.
