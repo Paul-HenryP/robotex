@@ -49,6 +49,30 @@ async function initConfig() {
     }
 }
 
+function filterCommunityList(text, allowBots) {
+    if (!allowBots?.length) return text;
+
+    const allowed = new Set(allowBots.map(bot => String(bot).trim().toLowerCase()));
+    let inAgentList = false;
+    let keepRules = true;
+
+    // Each group can have several User-agent lines sharing one set of rules.
+    // Remove a rule only if every agent in its group was explicitly allowed.
+    return text.replace(/[^\r\n]+(?:\r\n?|\n|$)/g, line => {
+        const agent = line.match(/^\s*user-agent\s*:\s*([^#\r\n]+)/i);
+        if (agent) {
+            if (!inAgentList) keepRules = false;
+            inAgentList = true;
+            if (allowed.has(agent[1].trim().toLowerCase())) return '';
+            keepRules = true;
+        } else if (/^\s*(?:allow|disallow|crawl-delay|request-rate|visit-time)\s*:/i.test(line)) {
+            inAgentList = false;
+            if (!keepRules) return '';
+        }
+        return line;
+    });
+}
+
 async function generateRobotsTxt() {
     const args = process.argv.slice(2);
     
@@ -117,7 +141,7 @@ async function generateRobotsTxt() {
         }
 
         finalOutput += "# --- Community AI Bot Blocklist ---\n";
-        finalOutput += communityData;
+        finalOutput += filterCommunityList(communityData, config.allowBots);
 
         let outputPath = 'robots.txt';
         if (config.output) {
