@@ -46,6 +46,10 @@ If you want to add custom rules, create a robotex.json file in the root of your 
 }
 ```
 
+The CLI removes exact, case-insensitive matches for `allowBots` from the
+community blocklist. Other bots in the same group keep their rules. This
+setting only affects the generated `robots.txt`.
+
 ## 2. Server Usage (For Frameworks like Next.js or Node)
 
 Malicious bots often ignore robots.txt files. To actively block them, use the exported isBot function in your server's middleware.

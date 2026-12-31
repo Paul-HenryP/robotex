@@ -1,4 +1,5 @@
 .gitignore
 CONTRIBUTING.md
 test.js
+test/
 robotex.json
